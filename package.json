@@ -1,0 +1,10 @@
+{
+  "name": "ic-balance-reader",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true});require('node:fs').copyFileSync('index.html','dist/index.html')\"",
+    "test": "node --test tests/*.test.js",
+    "start": "node windows/server.js"
+  }
+}

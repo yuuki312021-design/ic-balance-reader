@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>のこり | ICカード残高</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#17332f;background:#f7f8f4;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button{font:inherit}header{height:76px;border-bottom:1px solid #e3e9e3;background:#fff} .head{max-width:1100px;height:100%;margin:auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.04em}.brandmark{width:32px;height:32px;background:#0a6b59;border-radius:11px;display:grid;place-items:center;color:white}.headnote{font-size:12px;color:#71857d;font-weight:600;letter-spacing:.08em}main{max-width:1100px;margin:auto;padding:69px 32px 45px}.intro{text-align:center}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:#0c826c}.intro h1{font-size:clamp(27px,4vw,38px);letter-spacing:.04em;margin:14px 0 10px}.intro p{font-size:14px;color:#73857d;line-height:1.9;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start;margin:42px auto 0;max-width:940px}.panel,.guide{background:#fff;border:1px solid #e5ebe5;border-radius:20px;box-shadow:0 12px 40px rgba(40,71,54,.045)}.panel{padding:30px}.paneltop{display:flex;align-items:center;justify-content:space-between;gap:10px}.smalltitle{font-size:13px;font-weight:750}.badge{font-size:11px;color:#47766a;background:#edf7f1;padding:7px 10px;border-radius:30px;font-weight:700}.balance{margin:22px 0 18px;background:#f2f7f2;border:1px solid #e7f0e8;border-radius:15px;padding:27px 28px 24px;min-height:167px}.balance-label{font-size:12px;color:#72867c;font-weight:700}.number{display:flex;align-items:baseline;gap:8px;margin:17px 0 5px}.currency{font-size:20px;font-weight:700;color:#5f7b6d}.amount{font-size:48px;line-height:1;font-weight:750;letter-spacing:-.035em;color:#183d32}.caption{font-size:12px;color:#8a9b91}.read{width:100%;height:58px;border:0;border-radius:12px;background:#08755f;color:white;font-weight:750;cursor:pointer;box-shadow:0 5px 12px #0d725b25;transition:background .2s}.read:hover{background:#075f4e}.read:disabled{opacity:.65;cursor:wait}.read span{margin-right:8px}.status{min-height:49px;padding:15px 2px 0;display:flex;gap:8px;align-items:flex-start;color:#6f8278;font-size:12px;line-height:1.6}.dot{flex:none;margin-top:6px;width:7px;height:7px;border-radius:50%;background:#adbdb2}.status[data-type="error"] .dot{background:#c78c4e}.status[data-type="success"] .dot{background:#119678}.guide{padding:26px 24px}.guide h2{font-size:15px;margin:0 0 23px}.step{display:flex;gap:13px;margin:0 0 22px}.stepnum{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:#edf7f1;color:#18816c;font-size:11px;font-weight:800}.step strong{font-size:13px;display:block;margin:2px 0 5px}.step p{font-size:12px;color:#839288;line-height:1.75;margin:0}.divider{border:0;border-top:1px solid #edf0eb;margin:4px 0 19px}.notice{font-size:11px;color:#8a998f;line-height:1.8;margin:0}.support{max-width:940px;margin:24px auto 0;display:flex;gap:14px;align-items:flex-start;padding:16px 20px;background:#edf2eb;border-radius:12px}.shield{font-size:16px;color:#3b8573}.support strong{font-size:12px}.support p{margin:4px 0 0;font-size:11px;color:#7e9083;line-height:1.7}footer{text-align:center;color:#a1aea3;font-size:11px;padding:0 20px 32px}a{color:#197b66;text-underline-offset:3px}:focus-visible{outline:3px solid #e8a33d;outline-offset:3px}@media(max-width:700px){header{height:64px}.head{padding:0 20px}.headnote{font-size:10px}main{padding:42px 18px 32px}.intro h1{font-size:27px}.layout{grid-template-columns:1fr;margin-top:28px;gap:14px}.panel{padding:22px}.guide{padding:23px}.balance{margin-top:18px}.step{margin-bottom:17px}.support{margin-top:15px}.amount{font-size:44px}}
+.availability{margin:14px 0 0;padding:12px 14px;border:1px solid #e8d4ad;border-radius:10px;background:#fff9ed;color:#735627;font-size:12px;line-height:1.7}.availability strong{color:#604314}
+.history{margin:0 0 18px}.historytitle{font-size:13px;font-weight:750;margin:0 0 8px}.historynote{font-size:12px;color:#8a9b91;margin:0;line-height:1.6}.historynote:empty{display:none}.historylist{list-style:none;margin:0;padding:0}.historylist li{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr) auto auto;gap:4px 12px;align-items:baseline;padding:10px 2px;border-bottom:1px solid #edf0eb;font-size:13px}.hdate{color:#5f7b6d;font-variant-numeric:tabular-nums}.hkind{overflow-wrap:anywhere}.hdelta{text-align:right;font-variant-numeric:tabular-nums;min-width:64px}.hdelta[data-sign=plus]{color:#0c826c}.hdelta[data-sign=minus]{color:#a4553b}.hbal{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;min-width:72px}@media(max-width:480px){.historylist li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.hdate{grid-column:1}.hkind{grid-column:1}.hdelta{grid-column:2;grid-row:1}.hbal{grid-column:2;grid-row:2}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="brandmark" aria-hidden="true">◒</span>のこり</div><span class="headnote">IC CARD BALANCE</span></div></header>
+<main>
+<section class="intro"><div class="eyebrow">A LITTLE PEACE OF MIND</div><h1>交通系ICカードの残高確認</h1><p>物理カードの残高を、シンプルに確認。<br>静的プレビューだけではカードを読み取れません。</p></section>
+<div class="layout"><section class="panel" aria-label="残高確認"><div class="paneltop"><span class="smalltitle">カードの残高</span><span class="badge">読み取り専用</span></div><div class="balance"><div class="balance-label">現在の残高</div><div class="number"><span class="currency">¥</span><span class="amount" id="amount">—</span></div><div class="caption" id="caption">読み取ると、ここに表示されます</div></div><section class="history" aria-label="利用履歴"><h2 class="historytitle">利用履歴</h2><p class="historynote" id="historyNote">読み取ると、ここに最大20件が表示されます</p><ol class="historylist" id="historyList"></ol></section><button class="read" id="read"><span aria-hidden="true">◎</span>カードを読み取る</button><p class="availability"><strong>WindowsではRC-S300と補助ソフトが必要です。</strong><br>物理交通系ICの読み取りに対応しています。表示額は公式の残高と照合してください。iPhoneは現在未対応です。<code>ios/</code> のSwiftソースは未ビルド・未検証の参考実装です。静的プレビュー単体では読み取れません。</p><div class="status" id="status" role="status" aria-live="polite"><span class="dot"></span><span id="message">読み取りの準備をしてください</span></div></section>
+<aside class="guide"><h2>使い方と対応状況</h2><div class="step"><span class="stepnum">01</span><div><strong>Windows</strong><p>RC-S300を接続し、補助ソフトを起動して交通系ICカードを置きます。</p></div></div><div class="step"><span class="stepnum">02</span><div><strong>iPhoneは現在未対応</strong><p><code>ios/</code> のSwiftソースは未ビルド・未検証の参考実装です。</p></div></div><div class="step"><span class="stepnum">03</span><div><strong>残高の確認</strong><p>表示額は公式サービスの残高と照合してください。</p></div></div><hr class="divider"><p class="notice">Edy・WAON・nanacoは未対応です。</p></aside></div>
+<div class="support"><span class="shield" aria-hidden="true">◇</span><div><strong>カード情報は外部に送信しません</strong><p>残高はこの画面だけに表示。履歴の保存やカードへの書き込みは行いません。<br><a href="https://www.sony.co.jp/Products/felica/consumer/app/sfcardviewer_web.html" rel="noopener noreferrer">Windowsの交通系IC向け公式代替サービス</a></p></div></div>
+</main><footer>のこり &nbsp; / &nbsp; ICカード残高確認</footer>
+<script>
+(()=>{
+  const button=document.getElementById('read'),amount=document.getElementById('amount'),caption=document.getElementById('caption'),message=document.getElementById('message'),historyList=document.getElementById('historyList'),historyNote=document.getElementById('historyNote'),status=document.getElementById('status');
+  const timeoutMs=30000;
+  let active=null, sequence=0;
+  const pageId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  const kindLabels={fare:'運賃支払',charge:'チャージ',purchase:'物販',other:'その他'};
+  const yen=n=>'¥'+n.toLocaleString('ja-JP');
+  const money=n=>Number.isSafeInteger(n)&&n>=0&&n<=65535;
+  function show(type,text){status.dataset.type=type;message.textContent=text}
+  function clearHistory(note){historyList.replaceChildren();historyNote.textContent=note}
+  function validEntry(e){return !!e&&typeof e==='object'&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&Object.prototype.hasOwnProperty.call(kindLabels,e.kind)&&money(e.balance)&&(e.delta===null||(Number.isSafeInteger(e.delta)&&Math.abs(e.delta)<=65535))}
+  function renderHistory(history){
+    if(history===null||history===undefined){clearHistory('履歴は取得できませんでした');return}
+    if(!Array.isArray(history)||history.length>20||!history.every(validEntry)){clearHistory('履歴は取得できませんでした');return}
+    if(history.length===0){clearHistory('利用履歴はありません');return}
+    clearHistory('');
+    for(const e of history){
+      const li=document.createElement('li'),d=document.createElement('span'),k=document.createElement('span'),x=document.createElement('span'),b=document.createElement('span');
+      d.className='hdate';d.textContent=e.date.replace(/-/g,'/');k.className='hkind';k.textContent=kindLabels[e.kind];
+      x.className='hdelta';x.textContent=e.delta===null?'増減不明':(e.delta>0?'+':e.delta<0?'−':'±')+yen(Math.abs(e.delta));x.dataset.sign=e.delta>0?'plus':e.delta<0?'minus':'zero';
+      b.className='hbal';b.textContent=yen(e.balance);
+      li.append(d,k,x,b);historyList.appendChild(li)
+    }
+  }
+  function finish(result){
+    if(!active||!result||result.requestId!==active.id)return;
+    clearTimeout(active.timer);
+    active=null;
+    button.disabled=false;
+    if(result.status==='success'&&Number.isSafeInteger(result.balance)&&result.balance>=0&&result.balance<=65535){amount.textContent=result.balance.toLocaleString('ja-JP');caption.textContent='交通系ICカードの残高';renderHistory(result.history);show('success','読み取りが完了しました');return}
+    amount.textContent='—';clearHistory('読み取ると、ここに最大20件が表示されます');caption.textContent='読み取ると、ここに表示されます';
+    const messages={unsupported:'このカードまたはリーダーにはまだ対応していません。',no_reader:'リーダーが見つかりません。接続とドライバーを確認してください。',no_card:'カードが見つかりません。カードをかざしてください。',cancelled:'読み取りをキャンセルしました。',unavailable:'補助アプリに接続できません。セットアップを確認してください。',timeout:'応答がありませんでした。もう一度お試しください。',failure:'読み取りに失敗しました。もう一度お試しください。'};
+    show('error',messages[result.status]||messages.failure)
+  }
+  window.readerResult=finish;
+  button.addEventListener('click',async()=>{
+    if(active)return;
+    const id=pageId+'-'+(++sequence).toString(36), controller=new AbortController();
+    const reader=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.reader;
+    const request={id,controller,reader,timer:null};
+    active=request;button.disabled=true;amount.textContent='—';clearHistory('読み取り中');caption.textContent='読み取り中';show('waiting','読み取りを準備しています');
+    request.timer=setTimeout(()=>{
+      if(active!==request)return;
+      controller.abort();
+      finish({requestId:id,status:'timeout'});
+      if(reader){try{reader.postMessage({action:'cancel',requestId:id})}catch{}}
+    },timeoutMs);
+    if(reader){try{reader.postMessage({action:'read',requestId:id})}catch{finish({requestId:id,status:'failure'})}return}
+    if(location.protocol==='http:'&&location.hostname==='127.0.0.1'){
+      try{
+        const session=await fetch('/api/session',{cache:'no-store',signal:controller.signal});
+        if(!session.ok)throw Error();
+        const data=await session.json();
+        if(active!==request)return;
+        const response=await fetch('/api/read',{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':data.token},body:'{}',signal:controller.signal});
+        if(!response.ok)throw Error();
+        const result=await response.json();
+        finish({requestId:id,status:result.status,balance:result.balance,history:result.history});
+      }catch{finish({requestId:id,status:'unavailable'})}
+      return
+    }
+    finish({requestId:id,status:'unavailable'})
+  })
+})();
+</script>
+</body>
+</html>
